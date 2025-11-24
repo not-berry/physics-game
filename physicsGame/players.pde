@@ -41,18 +41,21 @@ void moveLeftPlayer() {
   float vy = leftplayer.getVelocityY();
   
   //side movement
-  if(leftkey) leftplayer.setVelocity(-600, vy);
-  if(rightkey) leftplayer.setVelocity(600, vy);
+  if(leftkey && !rightkey) vx = -600;
+  if(rightkey && !leftkey) vx = 600;
   
   //slow down
-  if(!leftkey && !rightkey) leftplayer.setVelocity(vx*0.9, vy);
+  if(!leftkey && !rightkey || leftkey && rightkey) vx *= 0.9;
   
   //jump
-  if(upkey && leftplayer.isTouchingBody(leftPlatform) || upkey && leftplayer.isTouchingBody(rightPlatform)) leftplayer.setVelocity(vx, -1000);
+  if(upkey && leftplayer.isTouchingBody(rightPlatform) || upkey && leftplayer.isTouchingBody(leftPlatform)) vy = -1000;
   
   //dash velocity
-  if(leftkey && leftDash > 0) leftplayer.setVelocity(-2000, vy);
-  if(rightkey && leftDash > 0) leftplayer.setVelocity(2000, vy);
+  if(leftkey && leftDash > 0 && !rightkey) vx = -2000;
+  if(rightkey && leftDash > 0 && !leftkey) vx = 2000;
+  
+  //apply
+  leftplayer.setVelocity(vx,vy);
 }
 
 void moveRightPlayer() {
@@ -60,16 +63,20 @@ void moveRightPlayer() {
   float vy = rightplayer.getVelocityY();
   
   //side movement
-  if(leftarrow) rightplayer.setVelocity(-600, vy);
-  if(rightarrow) rightplayer.setVelocity(600, vy);
+  if(leftarrow && !rightarrow) vx = -600;
+  if(rightarrow && !leftarrow) vx = 600;
   
   //slow down
-  if(!leftarrow && !rightarrow) rightplayer.setVelocity(vx*0.9, vy);
+  if(!leftarrow && !rightarrow || leftarrow && rightarrow) vx *= 0.9;
   
   //jump
-  if(uparrow && rightplayer.isTouchingBody(rightPlatform) || uparrow && rightplayer.isTouchingBody(leftPlatform)) rightplayer.setVelocity(vx, -1000);
+  if(uparrow && rightplayer.isTouchingBody(rightPlatform) || uparrow && rightplayer.isTouchingBody(leftPlatform)) vy = -1000;
   
   //dash velocity
-  if(leftarrow && rightDash > 0) rightplayer.setVelocity(-2000, vy);
-  if(rightarrow && rightDash > 0) rightplayer.setVelocity(2000, vy);
+  if(leftarrow && rightDash > 0 && !rightarrow) vx = -2000;
+  if(rightarrow && rightDash > 0 && !leftarrow) vx = 2000;
+  
+  //apply
+  rightplayer.setVelocity(vx,vy);
+  
 }

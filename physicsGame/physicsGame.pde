@@ -1,11 +1,4 @@
-//to work on:
-// -> dive when S/DOWN and not moving to the side (added boolean)
-// -> create afterimage for dash/dive
-// -> add particles somewhere idk
-// -> remove downkey/downarrow
-
 import fisica.*;
-import java.util.ArrayList;
 
 //colours but color
 color black = #0F0F0F;
@@ -17,7 +10,7 @@ color blue = #405BEA;
 color ballc = red;
 
 //key variables
-boolean upkey, downkey, leftkey, rightkey, uparrow, downarrow, leftarrow, rightarrow, spacebar;
+boolean upkey, leftkey, rightkey, uparrow, leftarrow, rightarrow, spacebar;
 
 //score variables
 int leftScore, rightScore;
@@ -30,10 +23,12 @@ int scoreCap = 7;
 
 //dives/dashes
 int leftDash = -10000, rightDash = -10000;
-boolean leftDive, rightDive;
 
 //modes
 String mode = "intro";
+
+//particles
+ArrayList<particle> particles;
 
 //fisica
 FWorld world;
@@ -43,6 +38,9 @@ FCircle ball;
 
 void setup() {
   size(1200,800);
+  
+  //particle list creation
+  particles = new ArrayList();
   
   //initialise world
   makeWorld();
